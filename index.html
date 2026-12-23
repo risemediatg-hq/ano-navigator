@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/webp" href="./logo.webp">
+<title>АНО «Праздник с любовью» — Навигатор</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --sky:#22a2e6;--sky-deep:#127cc0;--sky-soft:#e8f6fe;--sky-glow:rgba(34,162,230,.22);
+  --red:#cc1524;--red-soft:#fdeef0;
+  --ink:#1d2a38;--ink-2:#35485c;--muted:#607489;
+  --bg:#f4f9fe;--surface:#ffffff;--surface-2:#f0f7fd;--line:#dceaf5;
+  --shadow:0 8px 24px rgba(18,76,126,.07);--shadow-sm:0 3px 12px rgba(18,76,126,.05);
+  --header-bg:rgba(255,255,255,.92);--bar-bg:rgba(255,255,255,.95);
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+  --r-lg:20px;--r-md:16px;--r-sm:12px;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ink);font-synthesis:none;color-scheme:light
+}
+[data-theme="dark"]{
+  --sky:#3cb5f5;--sky-deep:#63c7fa;--sky-soft:rgba(60,181,245,.15);--sky-glow:rgba(60,181,245,.25);
+  --red:#f03e4d;--red-soft:rgba(240,62,77,.16);
+  --ink:#eef5fc;--ink-2:#c7d7e7;--muted:#8da3b9;
+  --bg:#0f1822;--surface:#162230;--surface-2:#1c2b3c;--line:#25374a;
+  --shadow:0 10px 28px rgba(0,0,0,.35);--shadow-sm:0 4px 14px rgba(0,0,0,.24);
+  --header-bg:rgba(18,28,40,.92);--bar-bg:rgba(18,28,40,.95);
+  color-scheme:dark
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
+button,input,a{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+img{display:block;max-width:100%}
+
+#app{
+  max-width:560px;min-height:100dvh;margin:0 auto;position:relative;isolation:isolate;
+  background:radial-gradient(120% 420px at 50% -80px,var(--sky-soft) 0%,transparent 70%),var(--bg);
+  overflow-x:clip
+}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:calc(10px + var(--safe-top)) 16px 10px;background:var(--header-bg);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);min-height:62px
+}
+.progress-bar{
+  position:absolute;left:0;bottom:-1px;height:2.5px;width:0;
+  background:linear-gradient(90deg,var(--sky),var(--red));
+  transition:width .08s linear;pointer-events:none;border-radius:0 2px 2px 0
+}
+.header-logo{width:38px;height:38px;object-fit:contain;flex:none;border-radius:50%}
+.headtext{flex:1;min-width:0}
+.title{font-weight:750;color:var(--ink);font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.iconbtn{
+  background:var(--surface-2);border:1px solid var(--line);width:36px;height:36px;border-radius:11px;
+  display:grid;place-items:center;flex:none;color:var(--ink);
+  transition:transform .14s ease,background .18s ease,border-color .18s ease
+}
+.iconbtn:active{transform:scale(.92)}
+.iconbtn svg{width:19px;height:19px}
+.back{display:none}
+.is-detail .back{display:grid}
+.is-detail .header-logo{display:none}
+
+/* Main & Page Transitions */
+main{padding:18px 16px calc(94px + var(--safe-bottom))}
+.anim-in-right{animation:slideInRight .26s cubic-bezier(.22,1,.36,1) both}
+.anim-in-left{animation:slideInLeft .24s cubic-bezier(.22,1,.36,1) both}
+.anim-fade{animation:fadeUp .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes slideInRight{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tileIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pulseGlow{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.07);opacity:.85}}
+
+h1,h2,h3,p{margin:0}
+h1{font-size:25px;line-height:1.16;letter-spacing:-.5px;color:var(--ink);font-weight:800}
+h2{font-size:17px;line-height:1.28;color:var(--ink);font-weight:750;letter-spacing:-.15px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 11px;gap:8px}
+.section-title{color:var(--ink);font-size:15.5px;font-weight:750;display:flex;align-items:center;gap:8px}
+.section-title::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.section-link{background:none;border:0;font-size:12.5px;font-weight:650;color:var(--sky-deep);padding:4px 6px;border-radius:8px;white-space:nowrap}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:20px 18px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:94px minmax(0,1fr);align-items:center;gap:15px
+}
+.hero::before{
+  content:"";position:absolute;top:-54px;left:-32px;width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle,var(--sky-glow) 0%,transparent 70%);z-index:-1;
+  animation:pulseGlow 5.5s ease-in-out infinite
+}
+.hero::after{
+  content:"";position:absolute;right:-36px;bottom:-54px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(204,21,36,.09) 0%,transparent 70%);z-index:-1
+}
+.hero-emblem-wrap{position:relative;display:grid;place-items:center}
+.hero .herologo{width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(34,162,230,.24))}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  color:var(--sky-deep);background:var(--sky-soft);padding:3px 9px;border-radius:999px;margin-bottom:7px
+}
+.hero-kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--red)}
+.hero h1{font-size:clamp(19px,5vw,23px);line-height:1.18;letter-spacing:-.45px}
+.hero p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.45}
+
+/* Carousels */
+.carousel{
+  display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:2px 2px 6px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none
+}
+.carousel::-webkit-scrollbar{display:none}
+.photo-card{
+  flex:0 0 80%;scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);background:var(--surface-2);aspect-ratio:16/10;
+  box-shadow:var(--shadow-sm);cursor:pointer;padding:0;text-align:left
+}
+.photo-card img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.photo-card:active img{transform:scale(1.03)}
+.photo-cap{
+  position:absolute;inset:auto 0 0 0;padding:24px 12px 10px;
+  background:linear-gradient(180deg,transparent,rgba(10,20,32,.78));
+  color:#fff;font-size:12.5px;font-weight:600;line-height:1.3
+}
+.photo-cap small{display:block;font-weight:400;opacity:.88;font-size:11px;margin-top:1px}
+
+/* Grids & Tiles */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{
+  min-height:100px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
+  text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:space-between;
+  align-items:flex-start;gap:10px;box-shadow:var(--shadow-sm);
+  transition:transform .14s ease,border-color .18s ease,box-shadow .18s ease
+}
+.tile.stagger{animation:tileIn .28s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+.tile:active,.listrow:active,.primary:active,.secondary:active,.award-card:active,.gal-tile:active{transform:scale(.975)}
+.glyph{
+  width:38px;height:38px;border-radius:12px;background:var(--sky-soft);color:var(--sky-deep);
+  display:grid;place-items:center;flex:none
+}
+.glyph.red{background:var(--red-soft);color:var(--red)}
+.glyph svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile-meta{display:flex;flex-direction:column;gap:2px;width:100%}
+.tile strong{font-size:15px;line-height:1.22;color:var(--ink);font-weight:700}
+.tile small{font-size:12px;line-height:1.3;color:var(--muted);font-weight:500}
+
+/* Awards Grid & Photo Grid */
+.awards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.award-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  padding:8px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px;
+  transition:transform .14s ease
+}
+.award-thumb{
+  width:100%;aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:var(--surface-2);
+  display:grid;place-items:center
+}
+.award-thumb img{width:100%;height:100%;object-fit:cover}
+.award-num{font-size:11.5px;font-weight:650;color:var(--muted);text-align:center}
+
+.gal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.gal-tile{
+  border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);
+  aspect-ratio:4/3;padding:0;box-shadow:var(--shadow-sm);position:relative;transition:transform .14s ease
+}
+.gal-tile img{width:100%;height:100%;object-fit:cover}
+
+/* List Rows */
+.stack{display:grid;gap:9px}
+.listrow{
+  text-align:left;display:flex;align-items:center;width:100%;gap:12px;
+  padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:var(--surface);
+  box-shadow:var(--shadow-sm);transition:transform .14s ease,border-color .18s ease
+}
+.listrow .rowtext{flex:1;min-width:0}
+.listrow strong{display:block;color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.25}
+.listrow small{color:var(--muted);font-size:12px;display:block;overflow-wrap:anywhere;line-height:1.4;margin-top:2px}
+.chev svg{width:16px;height:16px;color:var(--muted)}
+
+/* Cards & Editorial */
+.detail-title{margin-bottom:14px}
+.eyebrow{font-size:13px;font-weight:500;color:var(--muted);margin-top:5px;line-height:1.45}
+.card{
+  background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--line);
+  padding:18px;margin-top:13px;box-shadow:var(--shadow-sm)
+}
+.card p{font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.card p+p{margin-top:11px}
+.card h2{font-size:17.5px;margin-bottom:9px}
+.card .lead{font-size:15.5px;line-height:1.56;color:var(--ink);font-weight:600;margin-bottom:12px}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;background:var(--sky-soft);color:var(--sky-deep);margin-bottom:9px
+}
+.badge.red{background:var(--red-soft);color:var(--red)}
+
+/* Media Cover */
+.media-frame{
+  width:100%;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);
+  background:var(--surface-2);aspect-ratio:16/10;box-shadow:var(--shadow-sm)
+}
+.media-frame img{width:100%;height:100%;object-fit:cover}
+
+/* Founder Hero */
+.founder-hero{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--shadow)
+}
+.founder-hero .founder-img{width:100%;aspect-ratio:960/760;background:var(--surface-2);overflow:hidden}
+.founder-hero .founder-img img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.founder-meta{padding:16px 18px 18px}
+.founder-meta h1{font-size:23px;line-height:1.2}
+.founder-meta p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.48}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px 14px;
+  box-shadow:var(--shadow-sm)
+}
+.stat strong{display:block;font-size:23px;line-height:1.1;color:var(--sky-deep);font-weight:800;letter-spacing:-.5px}
+.stat.red strong{color:var(--red)}
+.stat span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+
+/* Quote & Pillars */
+.quote-box{
+  position:relative;padding:15px 16px;border-radius:14px;background:var(--surface-2);
+  border-left:3px solid var(--sky);margin:12px 0 14px;font-size:14.5px;line-height:1.58;
+  color:var(--ink);font-style:italic
+}
+.pillars{display:grid;gap:9px;margin-top:12px}
+.pillar{
+  display:flex;gap:12px;align-items:flex-start;padding:12px 13px;border-radius:13px;
+  background:var(--surface-2);border:1px solid var(--line)
+}
+.pillar-dot{
+  width:28px;height:28px;border-radius:9px;background:var(--sky-soft);color:var(--sky-deep);
+  display:grid;place-items:center;flex:none;font-size:13px;font-weight:800
+}
+.pillar-dot.red{background:var(--red-soft);color:var(--red)}
+.pillar h3{font-size:14.5px;color:var(--ink);margin-bottom:2px}
+.pillar p{font-size:13px;line-height:1.48;color:var(--muted);margin:0}
+
+/* Chips for Geography */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{
+  padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:600;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink)
+}
+.chip.accent{background:var(--sky-soft);border-color:transparent;color:var(--sky-deep)}
+
+/* Directions */
+.directions{display:grid;gap:9px;margin-top:12px}
+.directions section{
+  border:1px solid var(--line);background:var(--surface-2);padding:13px 14px;border-radius:13px;
+  border-left:3px solid var(--sky)
+}
+.directions section.red{border-left-color:var(--red)}
+.directions h3{margin:0 0 4px;font-size:14.5px;line-height:1.3;color:var(--ink)}
+.directions p{margin:0;font-size:13.5px;line-height:1.52;color:var(--muted)}
+
+/* Requisites box */
+.req-box{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;
+  margin-top:10px;font-size:13px;line-height:1.55;color:var(--ink-2)
+}
+.req-box strong{color:var(--ink)}
+
+/* Buttons */
+.btn-row{display:grid;gap:9px;margin-top:13px}
+.primary,.secondary{
+  width:100%;min-height:46px;padding:11px 15px;border:0;border-radius:13px;
+  background:linear-gradient(135deg,var(--sky-deep),var(--sky));
+  color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;
+  text-align:center;font-size:14px;font-weight:700;
+  box-shadow:0 6px 16px rgba(34,162,230,.24);transition:transform .14s ease,opacity .15s ease
+}
+.primary.red{background:linear-gradient(135deg,#b5101e,var(--red));box-shadow:0 6px 16px rgba(204,21,36,.22)}
+.secondary{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.primary svg,.secondary svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Question Form */
+.qform{display:grid;gap:10px;margin-top:10px}
+.qfield label{display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.qfield input,.qfield select,.qfield textarea{
+  width:100%;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);
+  padding:10px 12px;font:inherit;font-size:14.5px;color:var(--ink);outline:none
+}
+.qfield textarea{min-height:88px;resize:vertical}
+.qfield input:focus,.qfield select:focus,.qfield textarea:focus{border-color:var(--sky);background:var(--surface)}
+
+/* FAQ Accordion */
+.faq{display:grid;gap:9px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.faq-q{
+  width:100%;background:none;border:0;padding:14px 16px;text-align:left;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:14.5px;font-weight:700;color:var(--ink)
+}
+.faq-q .plus{
+  width:24px;height:24px;border-radius:8px;background:var(--sky-soft);color:var(--sky-deep);
+  display:grid;place-items:center;flex:none;font-size:17px;line-height:1;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),background .2s ease
+}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--red-soft);color:var(--red)}
+.faq-a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1)}
+.faq-item.open .faq-a-wrap{grid-template-rows:1fr}
+.faq-a-inner{overflow:hidden}
+.faq-a{padding:0 16px 15px;font-size:14px;line-height:1.6;color:var(--ink-2)}
+
+/* Bottom Nav */
+.bar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);z-index:20;
+  display:flex;background:var(--bar-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:7px 8px calc(8px + var(--safe-bottom));
+  justify-content:space-around;gap:2px
+}
+.navitem{
+  background:none;border:0;flex:1;display:grid;justify-items:center;gap:3px;color:var(--muted);
+  font-size:10.5px;line-height:1.2;font-weight:600;min-width:0;padding:3px 2px;transition:color .18s ease
+}
+.navitem .navpill{
+  width:46px;height:28px;border-radius:14px;display:grid;place-items:center;
+  transition:background .2s ease,transform .16s ease
+}
+.navitem svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.navitem.active{color:var(--sky-deep)}
+.navitem.active .navpill{background:var(--sky-soft)}
+.navitem:active .navpill{transform:scale(.9)}
+
+/* Lightbox with Prev / Next */
+.lightbox{
+  position:fixed;inset:0;z-index:50;background:rgba(8,14,22,.94);backdrop-filter:blur(8px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 24px;
+  animation:fadeUp .18s ease both
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:72dvh;border-radius:12px;object-fit:contain;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.lightbox-cap{color:#eef5fc;font-size:13.5px;text-align:center;margin-top:12px;max-width:440px}
+.lightbox-nav{display:flex;gap:12px;margin-top:14px}
+.lb-btn{
+  padding:8px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:650
+}
+.lightbox-close{
+  position:absolute;top:calc(12px + var(--safe-top));right:14px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;
+  display:grid;place-items:center;font-size:18px
+}
+
+/* Back-to-top & Toast */
+.fab-top{
+  position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(76px + var(--safe-bottom));z-index:15;
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(10px) scale(.92);pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease
+}
+.fab-top.show{opacity:1;transform:none;pointer-events:auto}
+.fab-top svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.toast{
+  position:fixed;bottom:calc(82px + var(--safe-bottom));left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:40;
+  font-size:13px;font-weight:650;max-width:90%;display:flex;align-items:center;gap:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);animation:toastIn .18s ease both
+}
+.toast svg{width:16px;height:16px;stroke:#4ade80;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+@media(max-width:355px){
+  main,header{padding-left:12px;padding-right:12px}
+  .hero{grid-template-columns:78px minmax(0,1fr);padding:16px 14px;gap:12px}
+  .hero .herologo{width:76px;height:76px}
+  .tile{padding:12px}.tile strong{font-size:14px}
+}
+@media(min-width:650px){#app{box-shadow:0 0 60px rgba(15,48,80,.1)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .anim-in-right,.anim-in-left,.anim-fade,.tile.stagger,.hero::before{animation:none!important}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <button class="iconbtn back" id="back" aria-label="Назад"></button>
+  <img class="header-logo" src="./logo.webp" alt="Эмблема АНО «Праздник с любовью»">
+  <div class="headtext">
+    <div class="title">АНО «Праздник с любовью»</div>
+    <div class="sub" id="headerSub">Навигатор</div>
+  </div>
+  <button class="iconbtn" id="themeBtn" aria-label="Сменить тему"></button>
+  <button class="iconbtn" id="homeBtn" aria-label="На главную"></button>
+  <div class="progress-bar" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="view"></main>
+
+<button class="fab-top" id="fabTop" data-top aria-label="Наверх"></button>
+<nav class="bar" aria-label="Основные разделы" id="nav"></nav>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+  <button class="lightbox-close" id="lbClose" aria-label="Закрыть">✕</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+  <div class="lightbox-nav">
+    <button class="lb-btn" id="lbPrev" aria-label="Предыдущее">← Назад</button>
+    <button class="lb-btn" id="lbNext" aria-label="Следующее">Далее →</button>
+  </div>
+</div>
+
+<script>
+const GALLERY=[
+  {src:'./img/gal_06.webp',title:'Концерт для военнослужащих',sub:'Выступление Ирины Эмировой перед личным составом'},
+  {src:'./img/about_1.webp',title:'80 лет Победы — концертная встреча',sub:'Вручение благодарности на сцене'},
+  {src:'./img/gal_07.webp',title:'Поддержка в военном госпитале',sub:'Живое тепло и внимание каждому бойцу'},
+  {src:'./img/gal_02.webp',title:'Вместе с защитниками Отечества',sub:'Памятное фото после выездного концерта'},
+  {src:'./img/gal_03.webp',title:'Встреча с моряками ВМФ',sub:'Концертная программа для военных моряков'},
+  {src:'./img/gal_01.webp',title:'Праздничная программа',sub:'Благотворительный концерт АНО «Праздник с любовью»'},
+  {src:'./img/gal_04.webp',title:'Слова благодарности на сцене',sub:'Выездная встреча в воинской части'},
+  {src:'./img/gal_05.webp',title:'Концерт в региональном центре',sub:'Живое общение со зрителями'},
+  {src:'./img/gal_08.webp',title:'Вручение памятной благодарности',sub:'Тёплая встреча с военнослужащими'}
+];
+
+const AWARDS=Array.from({length:31},(_,i)=>({
+  src:`./img/award_${String(i+1).padStart(2,'0')}.webp`,
+  title:`Награда / Благодарность №${i+1}`,
+  sub:'Официальные грамоты, медали и благодарственные письма АНО «Праздник с любовью»'
+}));
+
+const VIDEOS=[
+  {title:'Концертное выступление — выпуск 1',url:'https://vkvideo.ru/video-98426840_456239503?t=1m59s'},
+  {title:'Концертное выступление — выпуск 2',url:'https://vkvideo.ru/video-98426840_456239504?t=1m'},
+  {title:'Выездной концерт — выпуск 3',url:'https://vkvideo.ru/video-98426840_456239505'},
+  {title:'Встреча с защитниками — выпуск 4',url:'https://vkvideo.ru/video-98426840_456239507?t=2m46s'},
+  {title:'Музыкальная программа — выпуск 5',url:'https://vkvideo.ru/video-98426840_456239510'},
+  {title:'Концертный репортаж — выпуск 6',url:'https://vkvideo.ru/video-98426840_456239511'}
+];
+
+const links={
+  site:'https://emirova.ru/ano',
+  author:'https://emirova.ru/author',
+  tg:'https://t.me/+mcRPzfZJS44yODAy',
+  vk:'https://vk.ru/prazdnik_s_lubovyu',
+  vkMsg:'https://vk.me/prazdnik_s_lubovyu',
+  vkIrina:'https://vk.ru/irina_emirova',
+  youtube:'https://www.youtube.com/channel/UC-0-O2WQFhB773lAwTndRfQ',
+  docFounding:'https://disk.yandex.ru/d/7cGYyMMLbB2-pQ',
+  docReport:'https://disk.yandex.ru/d/J4jB0B_PmJO4lA',
+  docMedia:'https://disk.yandex.ru/d/St09jGATcCvEZA',
+  partyTg:'https://t.me/party_SEMYA',
+  partyBot:'https://t.me/party_semya_bot',
+  partyVk:'https://vk.ru/party_semya',
+  partyYt:'https://www.youtube.com/channel/UC5Dsmg_AJe3cvNO9XJMamfA'
+};
+
+const icons={
+  home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/>',
+  about:'<path d="M12 21s-7-4.6-9.2-8.7C1 8.8 3.2 4.5 7.4 4.5c2.2 0 3.7 1.2 4.6 2.5.9-1.3 2.4-2.5 4.6-2.5 4.2 0 6.4 4.3 4.6 7.8C19 16.4 12 21 12 21z"/>',
+  founder:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+  projects:'<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>',
+  awards:'<circle cx="12" cy="8" r="5"/><path d="M8.5 12.8 7 21l5-2.5L17 21l-1.5-8.2"/>',
+  docs:'<path d="M6 3h10l4 4v14H6zM16 3v5h4M9 12h8M9 16h8"/>',
+  media:'<rect x="3" y="4" width="18" height="16" rx="3"/><polygon points="10 8.5 16 12 10 15.5 10 8.5"/>',
+  play:'<polygon points="6 4 20 12 6 20 6 4"/>',
+  music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  pin:'<path d="M12 22S4 14.5 4 9a8 8 0 1 1 16 0c0 5.5-8 13-8 13z"/><circle cx="12" cy="9" r="2.5"/>',
+  question:'<path d="M21 11a9 9 0 0 1-9 9H4l2-4a9 9 0 1 1 15-5z"/><path d="M9 8a3 3 0 1 1 4 3v2m0 3h.01"/>',
+  contacts:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  back:'<path d="m15 6-6 6 6 6"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>',
+  external:'<path d="M13 4h7v7m0-7L10 14m6 0v6H4V8h6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  tg:'<path d="m3 10 18-7-4 18-6-5-3 3 1-7 9-6-11 5z"/>',
+  copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4m0-11-6.8 4"/>',
+  up:'<path d="m18 15-6-6-6 6"/>',
+  check:'<path d="m5 13 4 4L19 7"/>',
+  party:'<path d="M3 10h18M5 10v9m4-9v9m6-9v9m4-9v9M3 19h18M12 3l9 5H3l9-5z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/>',
+  moon:'<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>'
+};
+
+const svg=(k)=>`<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${icons[k]||icons.about}</svg>`;
+
+const names={
+  home:'Навигатор',
+  about:'Об АНО',
+  founder:'Ирина Эмирова',
+  projects:'Проекты и география',
+  awards:'Награды и грамоты',
+  docs:'Документы и реестр',
+  media:'Фото, видео и песни',
+  question:'Частые вопросы',
+  contacts:'Контакты и реквизиты'
+};
+
+const tabOf={
+  home:'home', about:'home', founder:'home', docs:'home',
+  projects:'projects',
+  awards:'awards',
+  media:'media',
+  contacts:'contacts', question:'contacts'
+};
+
+const app=document.querySelector('#app'), view=document.querySelector('#view'), progressEl=document.querySelector('#progress'), fabTop=document.querySelector('#fabTop');
+let current='home', previous=[], scrollPos={}, firstHome=true;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tg=()=>{const w=window.Telegram?.WebApp;return w&&w.platform&&w.platform!=='unknown'?w:null};
+const haptic=(kind='light')=>{
+  const h=tg()?.HapticFeedback;
+  if(!h)return;
+  try{
+    if(kind==='select')h.selectionChanged();
+    else if(kind==='success')h.notificationOccurred('success');
+    else h.impactOccurred(kind);
+  }catch{}
+};
+
+const tile=(id,sub='',idx=0,red=false,shortTitle='')=>`<button class="tile ${firstHome?'stagger':''}" style="--d:${idx*35}ms" data-go="${id}"><span class="glyph ${red?'red':''}">${svg(id)}</span><span class="tile-meta"><strong>${shortTitle||names[id]}</strong>${sub?`<small>${sub}</small>`:''}</span></button>`;
+const row=(id,desc='',red=false)=>`<button class="listrow" data-go="${id}"><span class="glyph ${red?'red':''}">${svg(id)}</span><span class="rowtext"><strong>${names[id]}</strong>${desc?`<small>${desc}</small>`:''}</span><span class="chev">${svg('chev')}</span></button>`;
+const ext=(label,url,icon='external',cls='primary')=>`<a class="${cls}" href="${esc(url)}" data-link="${esc(url)}">${svg(icon)} ${esc(label)}</a>`;
+const heading=(id,sub='')=>`<div class="detail-title"><h1>${names[id]}</h1>${sub?`<div class="eyebrow">${sub}</div>`:''}</div>`;
+const photoCard=(g,idx)=>`<button type="button" class="photo-card" data-lb="gallery" data-idx="${idx}"><img src="${g.src}" alt="${esc(g.title)}" loading="lazy" onerror="this.closest('.photo-card').style.display='none'"><div class="photo-cap">${esc(g.title)}<small>${esc(g.sub)}</small></div></button>`;
+
+function home(){
+  const html=`
+    <section class="hero">
+      <div class="hero-emblem-wrap">
+        <img class="herologo" src="./logo.webp" alt="Эмблема АНО «Праздник с любовью»">
+      </div>
+      <div>
+        <span class="hero-kicker"><span class="dot"></span> Мы вместе — Мы сила!</span>
+        <h1>АНО «Праздник<br>с любовью»</h1>
+        <p>Культурный досуг и концерты для военнослужащих, ветеранов и их семей</p>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">Фото с концертов</h2>
+      <button class="section-link" data-go="media">Все ${GALLERY.length} фото →</button>
+    </div>
+    <div class="carousel" aria-label="Фотографии с концертов">
+      ${GALLERY.slice(0,5).map(photoCard).join('')}
+    </div>
+
+    <div class="section-head"><h2 class="section-title">Об организации</h2></div>
+    <div class="grid">
+      ${tile('about','Миссия и цифры',0,true)}
+      ${tile('awards',`${AWARDS.length} грамот и медалей`,1,true,'Награды')}
+      ${tile('projects','Добро.РФ и выезды',2,false,'Проекты')}
+      ${tile('founder','Основатель АНО',3,false)}
+    </div>
+
+    <div class="section-head"><h2 class="section-title">Документы, медиа и связь</h2></div>
+    <div class="stack">
+      ${row('docs','Устав, ЕГРЮЛ, реестр концертов')}
+      ${row('media',`${GALLERY.length} фото, ${VIDEOS.length} видео и песни`,true)}
+      ${row('question','Как пригласить команду или помочь')}
+      ${row('contacts','ИНН/ОГРН, площадки и Партия «Семья»')}
+    </div>`;
+  firstHome=false;
+  return html;
+}
+
+function about(){
+  return `${heading('about','АНО по обеспечению культурного досуга военнослужащих и их семей «Праздник с любовью»')}
+  <div class="media-frame"><img src="./img/about_1.webp" alt="Выступление Ирины Эмировой на концерте"></div>
+  <div class="stats">
+    <div class="stat red"><strong data-count="100" data-suffix="+">100+</strong><span>выездных концертов проведено</span></div>
+    <div class="stat"><strong data-count="31">31</strong><span>награда, медаль и благодарность</span></div>
+    <div class="stat"><strong data-count="100" data-prefix="~">~100</strong><span>городов в географии поездок</span></div>
+    <div class="stat"><strong>с 2024</strong><span>официальная регистрация АНО</span></div>
+  </div>
+  <article class="card">
+    <span class="badge red">Наша миссия</span>
+    <h2>Культурная реабилитация и поддержка</h2>
+    <p class="lead">Автономная некоммерческая организация «Праздник с любовью» реализует культурно-патриотические программы для защитников Отечества, ветеранов, участников СВО и членов их семей, действуя при поддержке Министерства обороны РФ, Вооруженных сил РФ, ВМФ РФ, МВД, ВНГ РФ и Росгвардии.</p>
+    <p>АНО «Праздник с любовью» основана Ириной Эмировой в 2024 году. Наша миссия — создание комфортных условий для психологической и социальной адаптации военнослужащих через концертно-патриотические мероприятия, творческое общение и культурную реабилитацию. В настоящее время проведено более 100 выездных концертов в воинских учреждениях и подразделениях, военных госпиталях, санаториях и реабилитационных центрах.</p>
+    <div class="btn-row">
+      <button class="primary red" data-go="awards">${svg('awards')} Смотреть все ${AWARDS.length} наград и грамот</button>
+      <button class="secondary" data-go="docs">${svg('docs')} Устав, ЕГРЮЛ и реестр концертов</button>
+    </div>
+  </article>`;
+}
+
+function projects(){
+  return `${heading('projects','Проекты и география выездов')}
+  <section class="card" style="margin-top:0">
+    <span class="badge red">Региональный проект · с 2025 · Добро.РФ</span>
+    <h2>«Мы вместе — Мы сила»</h2>
+    <div class="media-frame" style="margin:10px 0 13px"><img src="./img/gal_06.webp" alt="Концерт проекта «Мы вместе — Мы сила»"></div>
+    <p>С 2025 года Ирина Эмирова в рамках деятельности АНО реализует проект «Мы вместе — Мы сила», направленный на поддержку военнослужащих, участников СВО, ветеранов и их семей.</p>
+    <p>Проект официально зарегистрирован и представлен на всероссийском портале добровольческих инициатив <b>Добро.РФ</b>, где открыт для общественного участия и партнёрской поддержки.</p>
+    <div class="quote-box">«Для меня это продолжение истории моей семьи и веление души — поддерживать защитников и помогать через искусство находить силы».</div>
+    <div class="pillars">
+      <div class="pillar"><div class="pillar-dot">1</div><div><h3>Ленинград</h3><p>Город-герой, традиции стойкости и живая память в каждом доме.</p></div></div>
+      <div class="pillar"><div class="pillar-dot">2</div><div><h3>Флот и честь</h3><p>Отец Ирины — офицер ВМФ, Кронштадт и Военно-морская академия.</p></div></div>
+      <div class="pillar"><div class="pillar-dot red">3</div><div><h3>Веление души</h3><p>Искренняя забота о бойцах, ветеранах и семьях военнослужащих.</p></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="badge">Всероссийский проект</span>
+    <h2>«Слава защитникам России»</h2>
+    <p>Культурно-патриотическая программа чествования защитников Отечества, сохранения исторической памяти и укрепления духовного единства общества.</p>
+  </section>
+
+  <section class="card">
+    <span class="badge">География и площадки</span>
+    <h2>Где проходят выездные концерты</h2>
+    <p>Более 100 выездных концертов и встреч охватывают около сотни городов России. Полный реестр проведённых выступлений открыт в документах АНО.</p>
+    <div class="chips">
+      <span class="chip accent">Санкт-Петербург</span>
+      <span class="chip accent">Кронштадт</span>
+      <span class="chip accent">Ленинградская обл.</span>
+      <span class="chip accent">Москва</span>
+      <span class="chip">Воинские части</span>
+      <span class="chip">Военные госпитали</span>
+      <span class="chip">Санатории МО РФ</span>
+      <span class="chip">Реабилитационные центры</span>
+      <span class="chip">Части ВМФ, МВД и Росгвардии</span>
+    </div>
+    <div class="btn-row">
+      ${ext('Открыть реестр проведённых концертов',links.docReport,'docs','primary')}
+      <button class="secondary" data-go="question">${svg('question')} Как пригласить команду</button>
+    </div>
+  </section>`;
+}
+
+function awards(){
+  return `${heading('awards',`${AWARDS.length} грамот, медалей и благодарственных писем`)}
+  <p class="eyebrow" style="margin-top:-6px">Благодарности от командиров воинских частей, военных госпиталей МО РФ, ВМФ и общественных организаций. Нажмите на любую, чтобы увеличить и прочитать.</p>
+  <div class="awards-grid">
+    ${AWARDS.map((a,i)=>`
+      <button type="button" class="award-card" data-lb="awards" data-idx="${i}">
+        <div class="award-thumb"><img src="${a.src}" alt="${esc(a.title)}" loading="lazy"></div>
+        <span class="award-num">Грамота / награда №${i+1}</span>
+      </button>`).join('')}
+  </div>
+  <div class="btn-row" style="margin-top:16px">
+    ${ext('Письма поддержки и реестр на Яндекс Диске',links.docReport,'docs','secondary')}
+  </div>`;
+}
+
+function docs(){
+  return `${heading('docs','Официальные документы и сведения АНО')}
+  <div class="stack">
+    <a class="listrow" href="${links.docFounding}" data-link="${links.docFounding}">
+      <span class="glyph">${svg('docs')}</span>
+      <span class="rowtext"><strong>Учредительные документы</strong><small>Устав, Решение о создании организации, Выписка из ЕГРЮЛ</small></span>
+      <span class="chev">${svg('external')}</span>
+    </a>
+    <a class="listrow" href="${links.docReport}" data-link="${links.docReport}">
+      <span class="glyph red">${svg('awards')}</span>
+      <span class="rowtext"><strong>Краткая справка о деятельности</strong><small>Реестр проведённых концертов, награды и письма поддержки</small></span>
+      <span class="chev">${svg('external')}</span>
+    </a>
+    <a class="listrow" href="${links.docMedia}" data-link="${links.docMedia}">
+      <span class="glyph">${svg('music')}</span>
+      <span class="rowtext"><strong>Медиа-архив песен</strong><small>Песни исполнителя, автора и композитора Ирины Эмировой</small></span>
+      <span class="chev">${svg('external')}</span>
+    </a>
+  </div>
+  <section class="card">
+    <span class="badge">Реквизиты организации</span>
+    <h2>Официальные сведения</h2>
+    <div class="req-box">
+      <strong>Полное наименование:</strong> Автономная некоммерческая организация по обеспечению культурного досуга военнослужащих и их семей «ПРАЗДНИК С ЛЮБОВЬЮ»<br>
+      <strong>ИНН:</strong> 7802960270 · <strong>ОГРН:</strong> 1247800126507<br>
+      <strong>Год основания:</strong> 2024
+    </div>
+    <div class="btn-row">
+      <button class="secondary" data-copy="АНО «Праздник с любовью», ИНН 7802960270, ОГРН 1247800126507" data-copy-msg="ИНН и ОГРН скопированы">${svg('copy')} Скопировать ИНН и ОГРН</button>
+    </div>
+  </section>`;
+}
+
+function founder(){
+  return `<section class="founder-hero">
+    <div class="founder-img"><img src="./irina.webp" alt="Ирина Степановна Эмирова с микрофоном"></div>
+    <div class="founder-meta">
+      <span class="badge red" style="margin-bottom:7px">Основатель и руководитель АНО</span>
+      <h1>Ирина Степановна Эмирова</h1>
+      <p>Общественный деятель · Автор, композитор и исполнитель собственных песен · Руководитель Всероссийских проектов · Лидер Партии «Семья»</p>
+    </div>
+  </section>
+  <article class="card">
+    <p class="lead">Ирина Эмирова — общественный деятель, автор и исполнитель собственных песен, основатель и руководитель Автономной некоммерческой организации «Праздник с любовью», реализующей культурно-патриотические программы для защитников Отечества, ветеранов, участников СВО и членов их семей, действующей при поддержке Министерства обороны РФ, Вооруженных сил РФ, ВМФ РФ, МВД, ВНГ РФ и Росгвардии, руководитель Всероссийских проектов «Слава защитникам России» и «Мы вместе — Мы сила», идейный вдохновитель и лидер Политической партии «Семья».</p>
+    <p>За её плечами — десять лет живой общественной и благотворительной работы в регионах России, более 100 выездных концертов в воинских частях, госпиталях, санаториях и реабилитационных центрах.</p>
+    <p>Ирина пишет и исполняет собственные песни — искренние композиции о доме, любви к Родине, верности и силе духа.</p>
+    <div class="btn-row">
+      ${ext('Страница Ирины Эмировой',links.author,'globe','primary')}
+      ${ext('Песни (медиа-архив)',links.docMedia,'music','secondary')}
+      ${ext('ВКонтакте Ирины Эмировой',links.vkIrina,'external','secondary')}
+    </div>
+  </article>`;
+}
+
+function media(){
+  return `${heading('media',`${GALLERY.length} фото с концертов, ${VIDEOS.length} видео и песни`)}
+  <p class="eyebrow" style="margin-top:-6px">Нажмите на любое фото, чтобы открыть на весь экран и листать галерею.</p>
+  <div class="gal-grid">
+    ${GALLERY.map((g,i)=>`
+      <button type="button" class="gal-tile" data-lb="gallery" data-idx="${i}">
+        <img src="${g.src}" alt="${esc(g.title)}" loading="lazy">
+      </button>`).join('')}
+  </div>
+
+  <div class="section-head"><h2 class="section-title">Видео с выступлений (VK Видео)</h2></div>
+  <div class="stack">
+    ${VIDEOS.map(v=>`
+      <a class="listrow" href="${v.url}" data-link="${v.url}">
+        <span class="glyph red">${svg('play')}</span>
+        <span class="rowtext"><strong>${esc(v.title)}</strong><small>Смотреть в VK Видео</small></span>
+        <span class="chev">${svg('external')}</span>
+      </a>`).join('')}
+  </div>
+
+  <section class="card">
+    <span class="badge red">Авторское творчество</span>
+    <h2>Песни Ирины Эмировой и YouTube</h2>
+    <p>Слушайте авторские песни в официальном архиве и смотрите новые репортажи на YouTube и во ВКонтакте.</p>
+    <div class="btn-row">
+      ${ext('Архив песен Ирины Эмировой',links.docMedia,'music','primary red')}
+      ${ext('YouTube-канал АНО',links.youtube,'play','secondary')}
+      ${ext('Сообщество ВКонтакте АНО',links.vk,'external','secondary')}
+    </div>
+  </section>`;
+}
+
+function question(){
+  const items=[
+    ['Как пригласить команду АНО с концертом?','Напишите нам через сайт <b>emirova.ru/ano</b> или в сообщения сообщества ВКонтакте — укажите город, площадку (воинская часть, госпиталь, санаторий, дом культуры) и желаемые даты.'],
+    ['Как поддержать проект «Мы вместе — Мы сила»?','Проект официально представлен на портале <b>Добро.РФ</b> и открыт для волонтёров и партнёров. Также можно написать напрямую в сообщения сообщества ВКонтакте.'],
+    ['Где посмотреть официальные документы и реестр концертов?','В разделе «Документы и реестр» этого приложения размещены прямые ссылки на Устав, выписку из ЕГРЮЛ, реестр концертов и письма поддержки.'],
+    ['Как связаны АНО «Праздник с любовью» и Партия «Семья»?','Основатель АНО Ирина Эмирова является инициатором и лидером политической партии «Семья». Многолетняя совместная работа и поездки по регионам легли в основу объединения.']
+  ];
+  return `${heading('question','Ответы и быстрая связь')}
+  <div class="faq">
+    ${items.map(([q,a],i)=>`
+      <div class="faq-item ${i===0?'open':''}">
+        <button type="button" class="faq-q" aria-expanded="${i===0?'true':'false'}">
+          <span>${q}</span><span class="plus">+</span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">${a}</div></div></div>
+      </div>`).join('')}
+  </div>
+  <section class="card">
+    <h2>Задать вопрос или пригласить с концертом</h2>
+    <p>Заполните форму — заявка сформируется и скопируется автоматически, после чего откроются сообщения сообщества АНО во ВКонтакте.</p>
+    <form class="qform" id="anoQForm">
+      <div class="qfield"><label for="aqTopic">Тема</label><select id="aqTopic"><option>Пригласить команду с концертом</option><option>Стать волонтёром / помочь проекту</option><option>Сотрудничество и партнёрство</option><option>Другой вопрос</option></select></div>
+      <div class="qfield"><label for="aqPlace">Город / площадка</label><input id="aqPlace" type="text" placeholder="Например, г. Кронштадт, госпиталь"></div>
+      <div class="qfield"><label for="aqContact">Ваше имя и контакт</label><input id="aqContact" type="text" placeholder="Имя, телефон или Telegram @ник"></div>
+      <div class="qfield"><label for="aqMsg">Сообщение</label><textarea id="aqMsg" placeholder="Опишите ваш вопрос или желаемые даты концерта..." required></textarea></div>
+      <button class="primary" type="submit">${svg('tg')} Скопировать и отправить в ВК</button>
+      <button class="secondary" type="button" id="anoCopyBtn">${svg('copy')} Просто скопировать заявку</button>
+    </form>
+    <div class="btn-row">
+      ${ext('Официальный сайт АНО',links.site,'globe','secondary')}
+    </div>
+  </section>`;
+}
+
+function contacts(){
+  const shareUrl='https://t.me/share/url?url='+encodeURIComponent(links.tg)+'&text='+encodeURIComponent('АНО «Праздник с любовью» — Мы вместе, мы сила!');
+  return `${heading('contacts','Площадки и реквизиты АНО')}
+  <div class="stack">
+    <a class="listrow" href="${links.tg}" data-link="${links.tg}">
+      <span class="glyph">${svg('tg')}</span>
+      <span class="rowtext"><strong>Telegram-канал АНО</strong><small>Новости, анонсы и живые репортажи</small></span>
+      <span class="chev">${svg('chev')}</span>
+    </a>
+    <a class="listrow" href="${links.vk}" data-link="${links.vk}">
+      <span class="glyph">${svg('external')}</span>
+      <span class="rowtext"><strong>ВКонтакте АНО</strong><small>vk.ru/prazdnik_s_lubovyu</small></span>
+      <span class="chev">${svg('chev')}</span>
+    </a>
+    <a class="listrow" href="${links.youtube}" data-link="${links.youtube}">
+      <span class="glyph red">${svg('play')}</span>
+      <span class="rowtext"><strong>YouTube-канал АНО</strong><small>Видеоконцерты и репортажи АНО</small></span>
+      <span class="chev">${svg('chev')}</span>
+    </a>
+    <a class="listrow" href="${links.site}" data-link="${links.site}">
+      <span class="glyph">${svg('globe')}</span>
+      <span class="rowtext"><strong>Официальный сайт АНО</strong><small>emirova.ru/ano</small></span>
+      <span class="chev">${svg('chev')}</span>
+    </a>
+    <a class="listrow" href="${links.author}" data-link="${links.author}">
+      <span class="glyph">${svg('founder')}</span>
+      <span class="rowtext"><strong>Ирина Эмирова</strong><small>emirova.ru/author</small></span>
+      <span class="chev">${svg('chev')}</span>
+    </a>
+  </div>
+
+  <div class="grid" style="margin-top:10px">
+    <button class="secondary" style="margin:0" data-copy="${links.tg}" data-copy-msg="Ссылка на Telegram скопирована">${svg('copy')} Ссылка ТГ</button>
+    <a class="secondary" style="margin:0" href="${shareUrl}" data-link="${shareUrl}">${svg('share')} Поделиться</a>
+  </div>
+
+  <section class="card">
+    <span class="badge">Юридические данные</span>
+    <div class="req-box" style="margin-top:2px">
+      <strong>АНО по обеспечению культурного досуга военнослужащих и их семей «ПРАЗДНИК С ЛЮБОВЬЮ»</strong><br>
+      ИНН: <strong>7802960270</strong> · ОГРН: <strong>1247800126507</strong>
+    </div>
+    <div class="btn-row">
+      <button class="secondary" data-copy="ИНН 7802960270, ОГРН 1247800126507" data-copy-msg="Реквизиты скопированы">${svg('copy')} Скопировать ИНН и ОГРН</button>
+    </div>
+  </section>
+
+  <div class="section-head"><h2 class="section-title">Партия «Семья»</h2></div>
+  <div class="stack">
+    <a class="listrow" href="${links.partyBot}" data-link="${links.partyBot}">
+      <span class="glyph red">${svg('party')}</span>
+      <span class="rowtext"><strong>Навигатор Партии «Семья»</strong><small>t.me/party_semya_bot · Мини-приложение</small></span>
+      <span class="chev">${svg('chev')}</span>
+    </a>
+    <a class="listrow" href="${links.partyTg}" data-link="${links.partyTg}">
+      <span class="glyph">${svg('party')}</span>
+      <span class="rowtext"><strong>Партия «Семья» в Telegram</strong><small>t.me/party_SEMYA</small></span>
+      <span class="chev">${svg('chev')}</span>
+    </a>
+    <a class="listrow" href="${links.partyVk}" data-link="${links.partyVk}">
+      <span class="glyph">${svg('external')}</span>
+      <span class="rowtext"><strong>Партия «Семья» ВКонтакте</strong><small>vk.ru/party_semya</small></span>
+      <span class="chev">${svg('chev')}</span>
+    </a>
+    <a class="listrow" href="${links.partyYt}" data-link="${links.partyYt}">
+      <span class="glyph red">${svg('play')}</span>
+      <span class="rowtext"><strong>Партия «Семья» на YouTube</strong><small>Официальный YouTube-канал партии</small></span>
+      <span class="chev">${svg('chev')}</span>
+    </a>
+  </div>`;
+}
+
+const pages={home,about,founder,projects,awards,docs,media,question,contacts};
+const navItems=[['home','Главная'],['projects','Проекты'],['awards','Награды'],['media','Медиа'],['contacts','Связь']];
+const progressPages=new Set(['about','founder','projects','awards','media']);
+
+function animateCounters(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  view.querySelectorAll('[data-count]').forEach(el=>{
+    const target=Number(el.dataset.count), pre=el.dataset.prefix||'', suf=el.dataset.suffix||'';
+    const dur=650, t0=performance.now();
+    const step=now=>{
+      const p=Math.min(1,(now-t0)/dur), eased=1-Math.pow(1-p,3);
+      el.textContent=pre+Math.round(target*eased)+suf;
+      if(p<1)requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+function updateScrollUI(){
+  const y=window.scrollY||document.documentElement.scrollTop||0;
+  fabTop.classList.toggle('show',y>300);
+  if(progressPages.has(current)){
+    const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    progressEl.style.width=Math.min(100,(y/max)*100)+'%';
+  }else{
+    progressEl.style.width='0%';
+  }
+}
+window.addEventListener('scroll',updateScrollUI,{passive:true});
+
+function render(dir='fade',restoreY=0){
+  app.classList.toggle('is-detail',current!=='home');
+  document.querySelector('#headerSub').textContent=current==='home'?'Навигатор':names[current];
+  view.classList.remove('anim-in-right','anim-in-left','anim-fade');
+  void view.offsetWidth;
+  view.innerHTML=pages[current]();
+  view.classList.add(dir==='forward'?'anim-in-right':dir==='back'?'anim-in-left':'anim-fade');
+
+  const activeTab=tabOf[current]||'home';
+  document.querySelector('#nav').innerHTML=navItems.map(([id,label])=>
+    `<button class="navitem ${id===activeTab?'active':''}" data-tab="${id}"><span class="navpill">${svg(id)}</span><span>${label}</span></button>`
+  ).join('');
+
+  window.scrollTo({top:restoreY,behavior:'instant'});
+  updateScrollUI();
+  if(current==='about')animateCounters();
+  if(current==='question'){
+    const buildAnoMsg=()=>{
+      const topic=document.querySelector('#aqTopic')?.value||'Вопрос';
+      const place=(document.querySelector('#aqPlace')?.value||'').trim()||'Не указан';
+      const contact=(document.querySelector('#aqContact')?.value||'').trim()||'Не указан';
+      const msg=(document.querySelector('#aqMsg')?.value||'').trim();
+      if(!msg){toast('Напишите текст обращения');document.querySelector('#aqMsg')?.focus();return null}
+      return {topic,place,contact,msg,full:`Заявка в АНО «Праздник с любовью»\nТема: ${topic}\nГород/площадка: ${place}\nКонтакт: ${contact}\n\nСообщение:\n${msg}`};
+    };
+    document.querySelector('#anoQForm')?.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const d=buildAnoMsg();if(!d)return;
+      const t=tg();
+      if(t&&typeof t.sendData==='function'&&t.initDataUnsafe?.query_id){try{t.sendData(JSON.stringify({topic:d.topic,place:d.place,contact:d.contact,msg:d.msg}));haptic('success');toast('Заявка отправлена в бот');return}catch{}}
+      await copyText(d.full);haptic('success');toast('Заявка скопирована — вставьте в сообщения ВК');
+      setTimeout(()=>{if(t){try{t.openLink(links.vkMsg)}catch{window.open(links.vkMsg,'_blank')}}else window.open(links.vkMsg,'_blank','noopener')},450);
+    });
+    document.querySelector('#anoCopyBtn')?.addEventListener('click',async()=>{
+      const d=buildAnoMsg();if(!d)return;
+      await copyText(d.full);haptic('success');toast('Текст заявки скопирован');
+    });
+  }
+
+  const t=tg();
+  if(t){try{if(current==='home')t.BackButton.hide();else t.BackButton.show()}catch{}}
+}
+
+function go(id,isTab=false){
+  if(!pages[id]||id===current)return;
+  haptic(isTab?'select':'light');
+  scrollPos[current]=window.scrollY||0;
+  if(isTab){previous=[]}else{previous.push(current)}
+  current=id;
+  try{history.pushState({page:id},'',id==='home'?'#':'#'+id)}catch{}
+  render(isTab?'fade':'forward',0);
+}
+function back(){
+  haptic('light');
+  const prev=previous.length?previous.pop():'home';
+  if(prev===current&&current==='home')return;
+  current=prev;
+  render('back',scrollPos[current]||0);
+}
+function toHome(){
+  if(current==='home')return;
+  haptic('select');
+  previous=[];current='home';
+  try{history.pushState({page:'home'},'','#')}catch{}
+  render('back',scrollPos.home||0);
+}
+window.addEventListener('popstate',e=>{
+  const target=e.state?.page||(location.hash.replace(/^#/,'')||'home');
+  if(pages[target]&&target!==current){current=target;previous=[];render('back',scrollPos[target]||0)}
+});
+
+/* Lightbox with Prev / Next for Gallery & Awards */
+const lb=document.querySelector('#lightbox'), lbImg=document.querySelector('#lbImg'), lbCap=document.querySelector('#lbCap');
+let lbList=GALLERY, lbIdx=0;
+function showLb(){
+  const g=lbList[lbIdx];if(!g)return;
+  lbImg.src=g.src;lbImg.alt=g.title;
+  lbCap.textContent=`${g.title} (${lbIdx+1}/${lbList.length})`;
+}
+function openLb(kind,idx){
+  lbList=kind==='awards'?AWARDS:GALLERY;
+  lbIdx=((idx%lbList.length)+lbList.length)%lbList.length;
+  haptic('light');
+  showLb();
+  lb.classList.add('open');
+}
+function closeLb(){lb.classList.remove('open')}
+document.querySelector('#lbClose').onclick=closeLb;
+document.querySelector('#lbPrev').onclick=()=>{haptic('select');lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLb()};
+document.querySelector('#lbNext').onclick=()=>{haptic('select');lbIdx=(lbIdx+1)%lbList.length;showLb()};
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+let lbTouchX=0;
+lb.addEventListener('touchstart',e=>{lbTouchX=e.changedTouches[0]?.clientX||0},{passive:true});
+lb.addEventListener('touchend',e=>{
+  const dx=(e.changedTouches[0]?.clientX||0)-lbTouchX;
+  if(Math.abs(dx)>45){haptic('select');lbIdx=(lbIdx+(dx<0?1:-1)+lbList.length)%lbList.length;showLb()}
+},{passive:true});
+window.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft'){lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLb()}
+  if(e.key==='ArrowRight'){lbIdx=(lbIdx+1)%lbList.length;showLb()}
+});
+
+/* Theme Sync */
+let theme='light';
+function applyTheme(next,save=false){
+  theme=next==='dark'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',theme);
+  document.querySelector('#themeBtn').innerHTML=svg(theme==='dark'?'sun':'moon');
+  const bg=theme==='dark'?'#0f1822':'#f4f9fe';
+  const hdr=theme==='dark'?'#121c28':'#ffffff';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',hdr);
+  const t=tg();
+  if(t){try{t.setHeaderColor(hdr);t.setBackgroundColor(bg);if(t.setBottomBarColor)t.setBottomBarColor(hdr)}catch{}}
+  if(save){try{localStorage.setItem('ano_theme',theme)}catch{}}
+}
+function detectTheme(){
+  const p=new URLSearchParams(location.search).get('theme');
+  if(p==='dark'||p==='light')return p;
+  try{const s=localStorage.getItem('ano_theme');if(s==='dark'||s==='light')return s}catch{}
+  const t=tg();
+  if(t?.colorScheme)return t.colorScheme;
+  return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+}
+
+function toast(s){
+  document.querySelector('.toast')?.remove();
+  const d=document.createElement('div');d.className='toast';
+  d.innerHTML=svg('check')+`<span>${esc(s)}</span>`;
+  document.body.append(d);setTimeout(()=>d.remove(),2300);
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true}
+  catch{
+    try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}
+    catch{return false}
+  }
+}
+
+document.addEventListener('click',async e=>{
+  const faqBtn=e.target.closest('.faq-q');
+  if(faqBtn){
+    haptic('select');
+    const item=faqBtn.closest('.faq-item'), wasOpen=item.classList.contains('open');
+    view.querySelectorAll('.faq-item.open').forEach(el=>{
+      el.classList.remove('open');el.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!wasOpen){item.classList.add('open');faqBtn.setAttribute('aria-expanded','true')}
+    return;
+  }
+  const el=e.target.closest('[data-go],[data-tab],[data-link],[data-copy],[data-top],[data-lb]');
+  if(!el)return;
+  if(el.dataset.tab){e.preventDefault();go(el.dataset.tab,true)}
+  else if(el.dataset.go){e.preventDefault();go(el.dataset.go,false)}
+  else if(el.dataset.lb){openLb(el.dataset.lb,Number(el.dataset.idx))}
+  else if(el.hasAttribute('data-top')){haptic('light');window.scrollTo({top:0,behavior:'smooth'})}
+  else if(el.dataset.copy){
+    const ok=await copyText(el.dataset.copy);
+    haptic(ok?'success':'light');
+    toast(ok?(el.dataset.copyMsg||'Скопировано'):el.dataset.copy);
+  }
+  else if(el.dataset.link){
+    const u=el.dataset.link, t=tg();
+    if(t&&/^https:\/\//.test(u)){
+      e.preventDefault();
+      try{u.startsWith('https://t.me/')?t.openTelegramLink(u):t.openLink(u)}
+      catch{window.open(u,'_blank','noopener')}
+    }else if(/^https:\/\//.test(u)){
+      e.preventDefault();window.open(u,'_blank','noopener');
+    }
+  }
+});
+
+document.querySelector('#back').innerHTML=svg('back');
+document.querySelector('#homeBtn').innerHTML=svg('home');
+fabTop.innerHTML=svg('up');
+document.querySelector('#back').onclick=back;
+document.querySelector('#homeBtn').onclick=toHome;
+document.querySelector('#themeBtn').onclick=()=>{haptic('select');applyTheme(theme==='dark'?'light':'dark',true)};
+
+function resolveInitialPage(){
+  const params=new URLSearchParams(location.search);
+  const raw=(window.Telegram?.WebApp?.initDataUnsafe?.start_param||params.get('startapp')||params.get('page')||location.hash.replace(/^#/,'')||'').trim().toLowerCase();
+  return pages[raw]?raw:'home';
+}
+
+let initialized=false;
+function initTelegram(){
+  const t=tg();
+  if(t&&!initialized){
+    initialized=true;
+    try{
+      t.ready();t.expand();
+      t.BackButton.onClick(back);
+      t.onEvent?.('themeChanged',()=>{try{if(!localStorage.getItem('ano_theme'))applyTheme(t.colorScheme)}catch{applyTheme(t.colorScheme)}});
+    }catch{}
+  }
+  applyTheme(detectTheme());
+}
+
+current=resolveInitialPage();
+try{history.replaceState({page:current},'',current==='home'?'#':'#'+current)}catch{}
+initTelegram();render('fade',0);
+window.addEventListener('load',initTelegram);
+</script>
+</body>
+</html>
