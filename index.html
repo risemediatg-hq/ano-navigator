@@ -10,24 +10,28 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  --sky:#22a2e6;--sky-deep:#127cc0;--sky-soft:#e8f6fe;--sky-glow:rgba(34,162,230,.22);
+  --sky:#1d9be2;--sky-deep:#0d6ebd;--sky-soft:#e6f5fe;--sky-glow:rgba(29,155,226,.24);
+  --gold:#e0a424;--gold-soft:#fef6df;--gold-ink:#9a6700;
   --red:#cc1524;--red-soft:#fdeef0;
-  --ink:#1d2a38;--ink-2:#35485c;--muted:#607489;
-  --bg:#f4f9fe;--surface:#ffffff;--surface-2:#f0f7fd;--line:#dceaf5;
-  --shadow:0 8px 24px rgba(18,76,126,.07);--shadow-sm:0 3px 12px rgba(18,76,126,.05);
-  --header-bg:rgba(255,255,255,.92);--bar-bg:rgba(255,255,255,.95);
+  --ink:#15273b;--ink-2:#2f445a;--muted:#5b7188;
+  --bg:#f2f8fe;--surface:#ffffff;--surface-2:#eef6fd;--line:#d6e7f6;
+  --shadow:0 10px 28px rgba(13,94,166,.10);--shadow-sm:0 4px 14px rgba(13,94,166,.06);
+  --header-bg:rgba(255,255,255,.94);--bar-bg:rgba(255,255,255,.96);
+  --hero-grad:linear-gradient(135deg,#075fb0 0%,#1694e0 52%,#0c71c4 100%);
   --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
   --r-lg:20px;--r-md:16px;--r-sm:12px;
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   color:var(--ink);font-synthesis:none;color-scheme:light
 }
 [data-theme="dark"]{
-  --sky:#3cb5f5;--sky-deep:#63c7fa;--sky-soft:rgba(60,181,245,.15);--sky-glow:rgba(60,181,245,.25);
-  --red:#f03e4d;--red-soft:rgba(240,62,77,.16);
+  --sky:#3cb5f5;--sky-deep:#63c7fa;--sky-soft:rgba(60,181,245,.16);--sky-glow:rgba(60,181,245,.26);
+  --gold:#f4c54c;--gold-soft:rgba(244,197,76,.16);--gold-ink:#f9d776;
+  --red:#f03e4d;--red-soft:rgba(240,62,77,.17);
   --ink:#eef5fc;--ink-2:#c7d7e7;--muted:#8da3b9;
-  --bg:#0f1822;--surface:#162230;--surface-2:#1c2b3c;--line:#25374a;
-  --shadow:0 10px 28px rgba(0,0,0,.35);--shadow-sm:0 4px 14px rgba(0,0,0,.24);
-  --header-bg:rgba(18,28,40,.92);--bar-bg:rgba(18,28,40,.95);
+  --bg:#0d1722;--surface:#152231;--surface-2:#1b2c3f;--line:#24384e;
+  --shadow:0 12px 30px rgba(0,0,0,.4);--shadow-sm:0 4px 14px rgba(0,0,0,.26);
+  --header-bg:rgba(16,26,38,.94);--bar-bg:rgba(16,26,38,.96);
+  --hero-grad:linear-gradient(135deg,#0a3d72 0%,#1269b0 55%,#0b3b6a 100%);
   color-scheme:dark
 }
 *{box-sizing:border-box}
@@ -42,20 +46,24 @@ img{display:block;max-width:100%}
 
 #app{
   max-width:560px;min-height:100dvh;margin:0 auto;position:relative;isolation:isolate;
-  background:radial-gradient(120% 420px at 50% -80px,var(--sky-soft) 0%,transparent 70%),var(--bg);
+  background:radial-gradient(130% 420px at 50% -70px,var(--sky-soft) 0%,transparent 68%),radial-gradient(80% 240px at 95% 24%,var(--gold-soft) 0%,transparent 65%),var(--bg);
   overflow-x:clip
 }
 
 /* Header */
 header{
   position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
-  padding:calc(10px + var(--safe-top)) 16px 10px;background:var(--header-bg);
+  padding:calc(12px + var(--safe-top)) 16px 10px;background:var(--header-bg);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);min-height:62px
+  border-bottom:1px solid var(--line);min-height:64px
+}
+header::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,var(--sky) 0 46%,var(--gold) 46% 72%,var(--red) 72% 100%)
 }
 .progress-bar{
   position:absolute;left:0;bottom:-1px;height:2.5px;width:0;
-  background:linear-gradient(90deg,var(--sky),var(--red));
+  background:linear-gradient(90deg,var(--sky),var(--gold),var(--red));
   transition:width .08s linear;pointer-events:none;border-radius:0 2px 2px 0
 }
 .header-logo{width:38px;height:38px;object-fit:contain;flex:none;border-radius:50%}
@@ -88,35 +96,70 @@ h1,h2,h3,p{margin:0}
 h1{font-size:25px;line-height:1.16;letter-spacing:-.5px;color:var(--ink);font-weight:800}
 h2{font-size:17px;line-height:1.28;color:var(--ink);font-weight:750;letter-spacing:-.15px}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 11px;gap:8px}
-.section-title{color:var(--ink);font-size:15.5px;font-weight:750;display:flex;align-items:center;gap:8px}
-.section-title::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
-.section-link{background:none;border:0;font-size:12.5px;font-weight:650;color:var(--sky-deep);padding:4px 6px;border-radius:8px;white-space:nowrap}
+.section-title{color:var(--ink);font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:9px;letter-spacing:-.15px}
+.section-title::before{content:"";width:4px;height:16px;border-radius:3px;background:linear-gradient(180deg,var(--sky) 0 42%,var(--gold) 42% 72%,var(--red) 72% 100%)}
+.section-link{background:none;border:0;font-size:12.5px;font-weight:700;color:var(--sky-deep);padding:4px 6px;border-radius:8px;white-space:nowrap}
 
-/* Hero */
+/* Hero — signature sky-blue & gold ANO identity */
 .hero{
   position:relative;overflow:hidden;isolation:isolate;
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
-  padding:20px 18px;box-shadow:var(--shadow);
-  display:grid;grid-template-columns:94px minmax(0,1fr);align-items:center;gap:15px
+  background:var(--hero-grad);border:1px solid rgba(255,255,255,.28);border-radius:22px;
+  padding:22px 18px 24px;box-shadow:0 14px 32px rgba(10,88,164,.26);
+  display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:15px;
+  color:#fff
 }
 .hero::before{
-  content:"";position:absolute;top:-54px;left:-32px;width:210px;height:210px;border-radius:50%;
-  background:radial-gradient(circle,var(--sky-glow) 0%,transparent 70%);z-index:-1;
-  animation:pulseGlow 5.5s ease-in-out infinite
+  content:"";position:absolute;inset:7px;border-radius:16px;pointer-events:none;
+  border:1px solid rgba(255,255,255,.32);z-index:0
 }
 .hero::after{
-  content:"";position:absolute;right:-36px;bottom:-54px;width:170px;height:170px;border-radius:50%;
-  background:radial-gradient(circle,rgba(204,21,36,.09) 0%,transparent 70%);z-index:-1
+  content:"";position:absolute;right:-34px;bottom:-22px;width:210px;height:44px;
+  transform:rotate(-14deg);pointer-events:none;z-index:0;opacity:.92;
+  background:linear-gradient(180deg,#ffffff 0 26%,#0d58b5 26% 62%,#d91c2e 62% 100%);
+  box-shadow:0 -4px 16px rgba(0,30,70,.24)
 }
-.hero-emblem-wrap{position:relative;display:grid;place-items:center}
-.hero .herologo{width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(34,162,230,.24))}
+.hero-glow{
+  position:absolute;top:-50px;left:-20px;width:240px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.30) 0%,rgba(255,232,148,.14) 45%,transparent 72%);
+  pointer-events:none;z-index:0;animation:pulseGlow 5.5s ease-in-out infinite
+}
+.hero-emblem-wrap{position:relative;z-index:1;display:grid;place-items:center}
+.hero .herologo{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,34,76,.35))}
+.hero-body{position:relative;z-index:1;min-width:0}
 .hero-kicker{
-  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
-  color:var(--sky-deep);background:var(--sky-soft);padding:3px 9px;border-radius:999px;margin-bottom:7px
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.4px;
+  color:#fff7d6;background:rgba(255,255,255,.16);border:1px solid rgba(255,230,138,.45);
+  padding:3px 10px;border-radius:999px;margin-bottom:8px;text-transform:uppercase
 }
-.hero-kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--red)}
-.hero h1{font-size:clamp(19px,5vw,23px);line-height:1.18;letter-spacing:-.45px}
-.hero p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.45}
+.hero-kicker .dot{width:6px;height:6px;border-radius:50%;background:#ffd966;box-shadow:0 0 8px #ffd966}
+.hero h1{font-size:clamp(20px,5.2vw,24px);line-height:1.16;letter-spacing:-.45px;color:#fff;text-shadow:0 2px 10px rgba(0,36,80,.28)}
+.hero-gold-line{width:76px;height:2.5px;margin:9px 0 8px;border-radius:3px;background:linear-gradient(90deg,#fff4b8,#f5c445,rgba(245,196,69,.15))}
+.hero p{margin:0;font-size:12.5px;color:rgba(240,248,255,.92);line-height:1.45;font-weight:500}
+
+/* Flagship project banner card on Home */
+.project-banner{
+  display:block;width:100%;padding:0;margin-top:14px;text-align:left;
+  border-radius:18px;overflow:hidden;border:1.5px solid rgba(224,164,36,.42);
+  background:var(--surface);box-shadow:0 8px 24px rgba(13,94,166,.12);
+  transition:transform .14s ease,box-shadow .18s ease
+}
+.project-banner:active{transform:scale(.98)}
+.project-banner img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.project-banner-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;background:var(--surface)
+}
+.project-banner-bar strong{display:block;font-size:13.5px;color:var(--ink);font-weight:800;line-height:1.25}
+.project-banner-bar small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.project-banner-go{
+  flex:none;padding:6px 11px;border-radius:10px;font-size:12px;font-weight:750;
+  background:var(--gold-soft);color:var(--gold-ink);border:1px solid rgba(224,164,36,.35)
+}
+
+/* Brand Footer */
+.brand-footer{margin-top:24px;padding:14px 10px 4px;text-align:center}
+.brand-footer-line{width:64px;height:2.5px;margin:0 auto 9px;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--gold),var(--red))}
+.brand-footer p{font-size:11px;font-weight:800;letter-spacing:.9px;color:var(--muted);text-transform:uppercase}
 
 /* Carousels */
 .carousel{
@@ -141,10 +184,14 @@ h2{font-size:17px;line-height:1.28;color:var(--ink);font-weight:750;letter-spaci
 /* Grids & Tiles */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{
-  min-height:100px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
+  min-height:102px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
   text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:space-between;
-  align-items:flex-start;gap:10px;box-shadow:var(--shadow-sm);
+  align-items:flex-start;gap:10px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);
   transition:transform .14s ease,border-color .18s ease,box-shadow .18s ease
+}
+.tile::after{
+  content:"›";position:absolute;top:11px;right:13px;font-size:18px;line-height:1;
+  color:var(--muted);opacity:.55;font-weight:600
 }
 .tile.stagger{animation:tileIn .28s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
 .tile:active,.listrow:active,.primary:active,.secondary:active,.award-card:active,.gal-tile:active{transform:scale(.975)}
@@ -153,24 +200,28 @@ h2{font-size:17px;line-height:1.28;color:var(--ink);font-weight:750;letter-spaci
   display:grid;place-items:center;flex:none
 }
 .glyph.red{background:var(--red-soft);color:var(--red)}
+.glyph.gold{background:var(--gold-soft);color:var(--gold-ink)}
 .glyph svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tile-meta{display:flex;flex-direction:column;gap:2px;width:100%}
-.tile strong{font-size:15px;line-height:1.22;color:var(--ink);font-weight:700}
+.tile strong{font-size:15px;line-height:1.22;color:var(--ink);font-weight:750}
 .tile small{font-size:12px;line-height:1.3;color:var(--muted);font-weight:500}
 
 /* Awards Grid & Photo Grid */
 .awards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .award-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
-  padding:8px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px;
-  transition:transform .14s ease
+  background:var(--surface);border:1px solid rgba(224,164,36,.32);border-radius:14px;overflow:hidden;
+  padding:8px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:7px;
+  transition:transform .14s ease,border-color .18s ease
 }
 .award-thumb{
   width:100%;aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:var(--surface-2);
-  display:grid;place-items:center
+  display:grid;place-items:center;border:1px solid var(--line)
 }
 .award-thumb img{width:100%;height:100%;object-fit:cover}
-.award-num{font-size:11.5px;font-weight:650;color:var(--muted);text-align:center}
+.award-num{
+  font-size:11.5px;font-weight:750;color:var(--gold-ink);background:var(--gold-soft);
+  padding:3px 8px;border-radius:8px;text-align:center
+}
 
 .gal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
 .gal-tile{
@@ -192,11 +243,20 @@ h2{font-size:17px;line-height:1.28;color:var(--ink);font-weight:750;letter-spaci
 .chev svg{width:16px;height:16px;color:var(--muted)}
 
 /* Cards & Editorial */
-.detail-title{margin-bottom:14px}
-.eyebrow{font-size:13px;font-weight:500;color:var(--muted);margin-top:5px;line-height:1.45}
+.detail-title{margin-bottom:15px}
+.detail-title h1::after{
+  content:"";display:block;width:54px;height:3px;margin-top:8px;border-radius:3px;
+  background:linear-gradient(90deg,var(--sky) 0 46%,var(--gold) 46% 74%,var(--red) 74% 100%)
+}
+.eyebrow{font-size:13px;font-weight:500;color:var(--muted);margin-top:8px;line-height:1.45}
 .card{
+  position:relative;overflow:hidden;
   background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--line);
-  padding:18px;margin-top:13px;box-shadow:var(--shadow-sm)
+  padding:20px 18px 18px;margin-top:13px;box-shadow:var(--shadow-sm)
+}
+.card::before{
+  content:"";position:absolute;top:0;left:18px;width:120px;height:3px;border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,var(--sky) 0 50%,var(--gold) 50% 80%,var(--red) 80% 100%)
 }
 .card p{font-size:14.5px;line-height:1.65;color:var(--ink-2)}
 .card p+p{margin-top:11px}
@@ -204,36 +264,48 @@ h2{font-size:17px;line-height:1.28;color:var(--ink);font-weight:750;letter-spaci
 .card .lead{font-size:15.5px;line-height:1.56;color:var(--ink);font-weight:600;margin-bottom:12px}
 .badge{
   display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
-  font-size:11.5px;font-weight:700;background:var(--sky-soft);color:var(--sky-deep);margin-bottom:9px
+  font-size:11.5px;font-weight:750;background:var(--sky-soft);color:var(--sky-deep);margin-bottom:9px
 }
 .badge.red{background:var(--red-soft);color:var(--red)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-ink);border:1px solid rgba(224,164,36,.32)}
 
 /* Media Cover */
 .media-frame{
   width:100%;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);
   background:var(--surface-2);aspect-ratio:16/10;box-shadow:var(--shadow-sm)
 }
+.media-frame.wide{aspect-ratio:16/9}
 .media-frame img{width:100%;height:100%;object-fit:cover}
 
 /* Founder Hero */
 .founder-hero{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
   overflow:hidden;box-shadow:var(--shadow)
+}
+.founder-hero::after{
+  content:"";position:absolute;right:-32px;bottom:-24px;width:140px;height:40px;
+  transform:rotate(-18deg);pointer-events:none;opacity:.88;
+  background:linear-gradient(180deg,#fff 0 26%,#127cc0 26% 62%,#d91c2e 62% 100%)
 }
 .founder-hero .founder-img{width:100%;aspect-ratio:960/760;background:var(--surface-2);overflow:hidden}
 .founder-hero .founder-img img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
-.founder-meta{padding:16px 18px 18px}
+.founder-meta{position:relative;padding:16px 18px 20px}
 .founder-meta h1{font-size:23px;line-height:1.2}
-.founder-meta p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.48}
+.founder-meta p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.48;max-width:92%}
 
 /* Stats */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
 .stat{
-  background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px 14px;
+  position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:14px;
   box-shadow:var(--shadow-sm)
 }
+.stat::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--sky)}
+.stat.red::before{background:var(--red)}
+.stat.gold::before{background:var(--gold)}
 .stat strong{display:block;font-size:23px;line-height:1.1;color:var(--sky-deep);font-weight:800;letter-spacing:-.5px}
 .stat.red strong{color:var(--red)}
+.stat.gold strong{color:var(--gold-ink)}
 .stat span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
 
 /* Quote & Pillars */
@@ -535,7 +607,7 @@ const haptic=(kind='light')=>{
   }catch{}
 };
 
-const tile=(id,sub='',idx=0,red=false,shortTitle='')=>`<button class="tile ${firstHome?'stagger':''}" style="--d:${idx*35}ms" data-go="${id}"><span class="glyph ${red?'red':''}">${svg(id)}</span><span class="tile-meta"><strong>${shortTitle||names[id]}</strong>${sub?`<small>${sub}</small>`:''}</span></button>`;
+const tile=(id,sub='',idx=0,tone='',shortTitle='')=>`<button class="tile ${firstHome?'stagger':''}" style="--d:${idx*35}ms" data-go="${id}"><span class="glyph ${tone===true?'red':(tone||'')}">${svg(id)}</span><span class="tile-meta"><strong>${shortTitle||names[id]}</strong>${sub?`<small>${sub}</small>`:''}</span></button>`;
 const row=(id,desc='',red=false)=>`<button class="listrow" data-go="${id}"><span class="glyph ${red?'red':''}">${svg(id)}</span><span class="rowtext"><strong>${names[id]}</strong>${desc?`<small>${desc}</small>`:''}</span><span class="chev">${svg('chev')}</span></button>`;
 const ext=(label,url,icon='external',cls='primary')=>`<a class="${cls}" href="${esc(url)}" data-link="${esc(url)}">${svg(icon)} ${esc(label)}</a>`;
 const heading=(id,sub='')=>`<div class="detail-title"><h1>${names[id]}</h1>${sub?`<div class="eyebrow">${sub}</div>`:''}</div>`;
@@ -544,15 +616,28 @@ const photoCard=(g,idx)=>`<button type="button" class="photo-card" data-lb="gall
 function home(){
   const html=`
     <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-emblem-wrap">
         <img class="herologo" src="./logo.webp" alt="Эмблема АНО «Праздник с любовью»">
       </div>
-      <div>
+      <div class="hero-body">
         <span class="hero-kicker"><span class="dot"></span> Мы вместе — Мы сила!</span>
         <h1>АНО «Праздник<br>с любовью»</h1>
+        <div class="hero-gold-line" aria-hidden="true"></div>
         <p>Культурно-патриотические проекты и поддержка защитников Отечества и их семей</p>
       </div>
     </section>
+
+    <button type="button" class="project-banner" data-go="projects">
+      <img src="./img/slava_cover.webp" alt="Всероссийский проект Ирины Эмировой — Слава защитникам России">
+      <div class="project-banner-bar">
+        <div>
+          <strong>Всероссийский проект «Слава защитникам России»</strong>
+          <small>Видеопоздравления и поддержка защитников Отечества</small>
+        </div>
+        <span class="project-banner-go">Открыть →</span>
+      </div>
+    </button>
 
     <div class="section-head">
       <h2 class="section-title">Фото с концертов</h2>
@@ -564,10 +649,10 @@ function home(){
 
     <div class="section-head"><h2 class="section-title">Об организации</h2></div>
     <div class="grid">
-      ${tile('about','Миссия и цифры',0,true)}
-      ${tile('awards',`${AWARDS.length} грамот и медалей`,1,true,'Награды')}
-      ${tile('projects','Добро.РФ и выезды',2,false,'Проекты')}
-      ${tile('founder','Основатель АНО',3,false)}
+      ${tile('about','Миссия и цифры',0,'red')}
+      ${tile('awards',`${AWARDS.length} грамот и медалей`,1,'gold','Награды')}
+      ${tile('projects','Слава защитникам и др.',2,'','Проекты')}
+      ${tile('founder','Основатель АНО',3,'')}
     </div>
 
     <div class="section-head"><h2 class="section-title">Документы, медиа и связь</h2></div>
@@ -576,7 +661,12 @@ function home(){
       ${row('media',`${GALLERY.length} фото, ${VIDEOS.length} видео и песни`,true)}
       ${row('question','Как пригласить команду или помочь')}
       ${row('contacts','ИНН/ОГРН, площадки и Партия «Семья»')}
-    </div>`;
+    </div>
+
+    <footer class="brand-footer">
+      <div class="brand-footer-line"></div>
+      <p>АНО «Праздник с любовью» · Мы вместе — Мы сила!</p>
+    </footer>`;
   firstHome=false;
   return html;
 }
@@ -586,7 +676,7 @@ function about(){
   <div class="media-frame"><img src="./img/about_1.webp" alt="Выступление Ирины Эмировой на концерте"></div>
   <div class="stats">
     <div class="stat red"><strong data-count="120" data-suffix="+">120+</strong><span>выездных концертов для защитников с 2024 г.</span></div>
-    <div class="stat"><strong data-count="31">31</strong><span>награда, медаль и благодарность</span></div>
+    <div class="stat gold"><strong data-count="31">31</strong><span>награда, медаль и благодарность</span></div>
     <div class="stat"><strong data-count="100" data-prefix="~">~100</strong><span>городов в географии поездок</span></div>
     <div class="stat"><strong>с 2024</strong><span>официальная регистрация АНО</span></div>
   </div>
@@ -604,9 +694,20 @@ function about(){
 }
 
 function projects(){
-  return `${heading('projects','Проекты и география выездов')}
+  return `${heading('projects','Всероссийские проекты и география')}
   <section class="card" style="margin-top:0">
-    <span class="badge red">Региональный проект · с 2025 · Добро.РФ</span>
+    <span class="badge gold">Всероссийский проект · запущен в конце 2026</span>
+    <h2>«Слава защитникам России»</h2>
+    <div class="media-frame wide" style="margin:10px 0 13px"><img src="./img/slava_cover.webp" alt="Всероссийский проект Ирины Эмировой — Слава защитникам России"></div>
+    <p>Запущенный в конце 2026 года Всероссийский культурно-патриотический проект Ирины Эмировой, объединяющий видеопоздравления, искренние слова благодарности и пожелания защитникам Отечества со всей страны, а также концертные и памятные программы.</p>
+    <div class="btn-row">
+      ${ext('Смотреть выпуски во ВКонтакте АНО',links.vk,'play','primary')}
+      <button class="secondary" data-go="question">${svg('question')} Прислать видеопоздравление</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="badge red">Проект АНО · с 2025 · Добро.РФ</span>
     <h2>«Мы вместе — Мы сила»</h2>
     <div class="media-frame" style="margin:10px 0 13px"><img src="./img/gal_06.webp" alt="Концерт проекта «Мы вместе — Мы сила»"></div>
     <p>С 2025 года Ирина Эмирова в рамках деятельности АНО реализует проект «Мы вместе — Мы сила», направленный на поддержку военнослужащих, участников СВО, ветеранов и их семей.</p>
@@ -617,12 +718,6 @@ function projects(){
       <div class="pillar"><div class="pillar-dot">2</div><div><h3>Флот и честь</h3><p>Отец Ирины — офицер ВМФ, Кронштадт и Военно-морская академия.</p></div></div>
       <div class="pillar"><div class="pillar-dot red">3</div><div><h3>Веление души</h3><p>Искренняя забота о бойцах, ветеранах и семьях военнослужащих.</p></div></div>
     </div>
-  </section>
-
-  <section class="card">
-    <span class="badge red">Всероссийский проект · запущен в конце 2026</span>
-    <h2>«Слава защитникам России»</h2>
-    <p>Запущенный в конце 2026 года Всероссийский культурно-патриотический проект, объединяющий видеопоздравления, искренние пожелания защитникам Отечества и концертные программы для укрепления духа и единства общества.</p>
   </section>
 
   <section class="card">
