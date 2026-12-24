@@ -513,7 +513,7 @@ const GALLERY=[
 
 const AWARDS=Array.from({length:31},(_,i)=>({
   src:`./img/award_${String(i+1).padStart(2,'0')}.webp`,
-  title:`Награда / Благодарность №${i+1}`,
+  title:`Награда №${i+1}`,
   sub:'Официальные грамоты, медали и благодарственные письма АНО «Праздник с любовью»'
 }));
 
@@ -537,6 +537,7 @@ const links={
   docFounding:'https://disk.yandex.ru/d/7cGYyMMLbB2-pQ',
   docReport:'https://disk.yandex.ru/d/J4jB0B_PmJO4lA',
   docMedia:'https://disk.yandex.ru/d/St09jGATcCvEZA',
+  partySite:'https://emirova.ru/semya',
   partyTg:'https://t.me/party_SEMYA',
   partyBot:'https://t.me/party_semya_bot',
   partyVk:'https://vk.ru/party_semya',
@@ -579,7 +580,7 @@ const names={
   projects:'Проекты и география',
   awards:'Награды и грамоты',
   docs:'Документы и реестр',
-  media:'Фото, видео и песни',
+  media:'Фото и видео с концертов',
   question:'Частые вопросы',
   contacts:'Контакты и реквизиты'
 };
@@ -650,15 +651,15 @@ function home(){
     <div class="section-head"><h2 class="section-title">Об организации</h2></div>
     <div class="grid">
       ${tile('about','Миссия и цифры',0,'red')}
-      ${tile('awards',`${AWARDS.length} грамот и медалей`,1,'gold','Награды')}
-      ${tile('projects','Слава защитникам и др.',2,'','Проекты')}
+      ${tile('awards','Грамоты и медали',1,'gold','Награды')}
+      ${tile('projects','Всероссийские проекты',2,'','Проекты')}
       ${tile('founder','Основатель АНО',3,'')}
     </div>
 
     <div class="section-head"><h2 class="section-title">Документы, медиа и связь</h2></div>
     <div class="stack">
       ${row('docs','Устав, ЕГРЮЛ, реестр концертов')}
-      ${row('media',`${GALLERY.length} фото, ${VIDEOS.length} видео и песни`,true)}
+      ${row('media',`${GALLERY.length} фото и ${VIDEOS.length} видео`,true)}
       ${row('question','Как пригласить команду или помочь')}
       ${row('contacts','ИНН/ОГРН, площадки и Партия «Семья»')}
     </div>
@@ -675,8 +676,8 @@ function about(){
   return `${heading('about','АНО по обеспечению культурного досуга военнослужащих и их семей «Праздник с любовью»')}
   <div class="media-frame"><img src="./img/about_1.webp" alt="Выступление Ирины Эмировой на концерте"></div>
   <div class="stats">
-    <div class="stat red"><strong data-count="120" data-suffix="+">120+</strong><span>выездных концертов для защитников с 2024 г.</span></div>
-    <div class="stat gold"><strong data-count="31">31</strong><span>награда, медаль и благодарность</span></div>
+    <div class="stat red"><strong data-count="120" data-suffix="+">120+</strong><span>выездных концертов для военных с 2024 г.</span></div>
+    <div class="stat gold"><strong data-count="31">31</strong><span>награда</span></div>
     <div class="stat"><strong data-count="100" data-prefix="~">~100</strong><span>городов в географии поездок</span></div>
     <div class="stat"><strong>с 2024</strong><span>официальная регистрация АНО</span></div>
   </div>
@@ -687,7 +688,7 @@ function about(){
     <p>АНО «Праздник с любовью» основана Ириной Эмировой в 2024 году. С этого времени Ирина и её команда выступают исключительно для военнослужащих и защитников Отечества — в подразделениях Министерства обороны РФ, Росгвардии и МВД. Проведено уже более 120 выездных концертов в воинских частях, военных госпиталях, санаториях и реабилитационных центрах.</p>
     <p>За каждым проектом, акцией и поездкой стоит живой труд самой Ирины, её команды и неравнодушных людей, которых она объединила вокруг общего дела. Все эти инициативы рождаются по искреннему велению сердца и чистой любви.</p>
     <div class="btn-row">
-      <button class="primary red" data-go="awards">${svg('awards')} Смотреть все ${AWARDS.length} наград и грамот</button>
+      <button class="primary red" data-go="awards">${svg('awards')} Смотреть все награды</button>
       <button class="secondary" data-go="docs">${svg('docs')} Устав, ЕГРЮЛ и реестр концертов</button>
     </div>
   </article>`;
@@ -696,7 +697,7 @@ function about(){
 function projects(){
   return `${heading('projects','Всероссийские проекты и география')}
   <section class="card" style="margin-top:0">
-    <span class="badge gold">Всероссийский проект · запущен в конце 2026</span>
+    <span class="badge gold">Всероссийский проект · с 2026 года</span>
     <h2>«Слава защитникам России»</h2>
     <div class="media-frame wide" style="margin:10px 0 13px"><img src="./img/slava_cover.webp" alt="Всероссийский проект Ирины Эмировой — Слава защитникам России"></div>
     <p>Запущенный в конце 2026 года Всероссийский культурно-патриотический проект Ирины Эмировой, объединяющий видеопоздравления, искренние слова благодарности и пожелания защитникам Отечества со всей страны, а также концертные и памятные программы.</p>
@@ -707,7 +708,7 @@ function projects(){
   </section>
 
   <section class="card">
-    <span class="badge red">Проект АНО · с 2025 · Добро.РФ</span>
+    <span class="badge red">Проект АНО · с 2025 года · Добро.РФ</span>
     <h2>«Мы вместе — Мы сила»</h2>
     <div class="media-frame" style="margin:10px 0 13px"><img src="./img/gal_06.webp" alt="Концерт проекта «Мы вместе — Мы сила»"></div>
     <p>С 2025 года Ирина Эмирова в рамках деятельности АНО реализует проект «Мы вместе — Мы сила», направленный на поддержку военнослужащих, участников СВО, ветеранов и их семей.</p>
@@ -726,7 +727,6 @@ function projects(){
     <p>Более 120 выездных концертов и встреч с 2024 года охватывают около сотни городов России. Полный реестр проведённых выступлений открыт в документах АНО.</p>
     <div class="chips">
       <span class="chip accent">Санкт-Петербург</span>
-      <span class="chip accent">Кронштадт</span>
       <span class="chip accent">Ленинградская обл.</span>
       <span class="chip accent">Москва</span>
       <span class="chip">Воинские части</span>
@@ -743,17 +743,14 @@ function projects(){
 }
 
 function awards(){
-  return `${heading('awards',`${AWARDS.length} грамот, медалей и благодарственных писем`)}
+  return `${heading('awards','Грамоты, медали и благодарственные письма')}
   <p class="eyebrow" style="margin-top:-6px">Благодарности от командиров воинских частей, военных госпиталей МО РФ, ВМФ и общественных организаций. Нажмите на любую, чтобы увеличить и прочитать.</p>
   <div class="awards-grid">
     ${AWARDS.map((a,i)=>`
       <button type="button" class="award-card" data-lb="awards" data-idx="${i}">
         <div class="award-thumb"><img src="${a.src}" alt="${esc(a.title)}" loading="lazy"></div>
-        <span class="award-num">Грамота / награда №${i+1}</span>
+        <span class="award-num">Награда №${i+1}</span>
       </button>`).join('')}
-  </div>
-  <div class="btn-row" style="margin-top:16px">
-    ${ext('Письма поддержки и реестр на Яндекс Диске',links.docReport,'docs','secondary')}
   </div>`;
 }
 
@@ -812,7 +809,7 @@ function founder(){
 }
 
 function media(){
-  return `${heading('media',`${GALLERY.length} фото с концертов, ${VIDEOS.length} видео и песни`)}
+  return `${heading('media',`${GALLERY.length} фото и ${VIDEOS.length} видео`)}
   <p class="eyebrow" style="margin-top:-6px">Нажмите на любое фото, чтобы открыть на весь экран и листать галерею.</p>
   <div class="gal-grid">
     ${GALLERY.map((g,i)=>`
@@ -848,7 +845,7 @@ function question(){
     ['Как пригласить команду АНО с концертом?','Напишите нам через сайт <b>emirova.ru/ano</b> или в сообщения сообщества ВКонтакте — укажите город, площадку (воинская часть, госпиталь, санаторий, дом культуры) и желаемые даты.'],
     ['Как поддержать проект «Мы вместе — Мы сила»?','Проект официально представлен на портале <b>Добро.РФ</b> и открыт для волонтёров и неравнодушных людей. Также можно написать напрямую в сообщения сообщества ВКонтакте.'],
     ['Где посмотреть официальные документы и реестр концертов?','В разделе «Документы и реестр» этого приложения размещены прямые ссылки на Устав, выписку из ЕГРЮЛ, реестр концертов и письма поддержки.'],
-    ['Как связаны АНО «Праздник с любовью» и Партия «Семья»?','Основатель АНО Ирина Эмирова является инициатором и лидером политической партии «Семья». Многолетняя совместная работа и поездки по регионам легли в основу объединения.']
+    ['Как связаны АНО «Праздник с любовью» и Партия «Семья»?','Основатель АНО Ирина Эмирова является инициатором, идейным вдохновителем и лидером политической партии «Семья». Многолетняя совместная работа и поездки по регионам легли в основу объединения.']
   ];
   return `${heading('question','Ответы и быстрая связь')}
   <div class="faq">
@@ -865,7 +862,7 @@ function question(){
     <p>Заполните форму — заявка сформируется и скопируется автоматически, после чего откроются сообщения сообщества АНО во ВКонтакте.</p>
     <form class="qform" id="anoQForm">
       <div class="qfield"><label for="aqTopic">Тема</label><select id="aqTopic"><option>Пригласить команду с концертом</option><option>Стать волонтёром / помочь проекту</option><option>Сотрудничество и партнёрство</option><option>Другой вопрос</option></select></div>
-      <div class="qfield"><label for="aqPlace">Город / площадка</label><input id="aqPlace" type="text" placeholder="Например, г. Кронштадт, госпиталь"></div>
+      <div class="qfield"><label for="aqPlace">Город / площадка</label><input id="aqPlace" type="text" placeholder="Например, Санкт-Петербург, госпиталь"></div>
       <div class="qfield"><label for="aqContact">Ваше имя и контакт</label><input id="aqContact" type="text" placeholder="Имя, телефон или Telegram @ник"></div>
       <div class="qfield"><label for="aqMsg">Сообщение</label><textarea id="aqMsg" placeholder="Опишите ваш вопрос или желаемые даты концерта..." required></textarea></div>
       <button class="primary" type="submit">${svg('tg')} Скопировать и отправить в ВК</button>
@@ -878,7 +875,7 @@ function question(){
 }
 
 function contacts(){
-  const shareUrl='https://t.me/share/url?url='+encodeURIComponent(links.tg)+'&text='+encodeURIComponent('АНО «Праздник с любовью» — Мы вместе, мы сила!');
+  const shareUrl='https://t.me/share/url?url='+encodeURIComponent(links.tg)+'&text='+encodeURIComponent('АНО «Праздник с любовью» — Мы вместе — Мы сила!');
   return `${heading('contacts','Площадки и реквизиты АНО')}
   <div class="stack">
     <a class="listrow" href="${links.tg}" data-link="${links.tg}">
@@ -893,7 +890,7 @@ function contacts(){
     </a>
     <a class="listrow" href="${links.youtube}" data-link="${links.youtube}">
       <span class="glyph red">${svg('play')}</span>
-      <span class="rowtext"><strong>YouTube-канал АНО</strong><small>Видеоконцерты и репортажи АНО</small></span>
+      <span class="rowtext"><strong>YouTube-канал АНО</strong><small>Концерты, поздравления и репортажи</small></span>
       <span class="chev">${svg('chev')}</span>
     </a>
     <a class="listrow" href="${links.site}" data-link="${links.site}">
@@ -929,6 +926,11 @@ function contacts(){
     <a class="listrow" href="${links.partyBot}" data-link="${links.partyBot}">
       <span class="glyph red">${svg('party')}</span>
       <span class="rowtext"><strong>Навигатор Партии «Семья»</strong><small>t.me/party_semya_bot · Мини-приложение</small></span>
+      <span class="chev">${svg('chev')}</span>
+    </a>
+    <a class="listrow" href="${links.partySite}" data-link="${links.partySite}">
+      <span class="glyph">${svg('globe')}</span>
+      <span class="rowtext"><strong>Официальный сайт Партии «Семья»</strong><small>emirova.ru/semya</small></span>
       <span class="chev">${svg('chev')}</span>
     </a>
     <a class="listrow" href="${links.partyTg}" data-link="${links.partyTg}">
